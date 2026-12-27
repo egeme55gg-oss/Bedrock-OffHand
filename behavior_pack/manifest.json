@@ -1,15 +1,25 @@
-import { world, system } from "@minecraft/server";
-
-// Sol elde tutulan eşyayı düzenli kontrol eder
-system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    const equippable = player.getComponent("minecraft:equippable");
-    const offhandItem = equippable?.getEquipment("Offhand");
-
-    if (offhandItem) {
-      player.onScreenDisplay.setActionBar(
-        `Sol el: ${offhandItem.typeId.replace("minecraft:", "")}`
-      );
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sol El Esya Eklentisi",
+    "description": "Sol elde tutulan esyalari kontrol eden Bedrock davranis paketi",
+    "uuid": "11111111-1111-4111-8111-111111111111",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "22222222-2222-4222-8222-222222222222",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
     }
-  }
-}, 10);
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.14.0"
+    }
+  ]
+}
